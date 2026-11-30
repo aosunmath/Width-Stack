@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "blank_homepage": true,
+  "homepage": "content/width-atlas.html",
   "chapters": [
     {
       "slug": "orientation",

@@ -26,7 +26,7 @@ from search_index import write_search_index
 import catalogue_properties
 import numerical_references
 import catalogue_history
-from project import TITLE, DESCRIPTION, REPOSITORY, PUBLIC_ROOT, FEATURED_TOPICS
+from project import TITLE, DESCRIPTION, REPOSITORY, FEATURED_TOPICS
 from source_snapshot import revision_id, revision_markup
 from soliton_visualizations import visualization, validate_visualizations
 
@@ -503,16 +503,8 @@ def build_collection(books, destination, configuration):
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(reader.shell(content, route, root, asset_revision()))
 
-    if configuration.get("blank_homepage"):
-        (destination / "index.html").write_text(
-            '<!doctype html>\n<html lang="en">\n<head>\n'
-            '<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f'<title>{escape(TITLE)}</title>\n'
-            f'<link rel="canonical" href="{escape(PUBLIC_ROOT, quote=True)}">\n'
-            '</head>\n<body></body>\n</html>\n',
-            encoding="utf-8",
-        )
+    if homepage := configuration.get("homepage"):
+        shutil.copyfile(Path(__file__).resolve().parents[1] / homepage, destination / "index.html")
     else:
         introduction = f'<section class="collection-intro"><div><h1>{TITLE}</h1><p>{DESCRIPTION}</p><p class="collection-count">{len(entries):,} entries · {len(chapters)} chapters · {len(topics)} sections · {len(sources)} manuscript{"s" if len(sources) != 1 else ""} · {len(references)} references</p></div></section>'
         categories = [key for key in ('shrinkers', 'translators', 'expanders', 'other-special-flows') if key in chapters]
