@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "homepage": "content/width-atlas.html",
+  "width_atlas_route": "widths-of-flat-2-surfaces",
   "chapters": [
     {
       "slug": "orientation",

@@ -503,8 +503,12 @@ def build_collection(books, destination, configuration):
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(reader.shell(content, route, root, asset_revision()))
 
-    if homepage := configuration.get("homepage"):
-        shutil.copyfile(Path(__file__).resolve().parents[1] / homepage, destination / "index.html")
+    if atlas_route := configuration.get("width_atlas_route"):
+        atlas_page = destination / atlas_route / "index.html"
+        atlas_page.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(Path(__file__).resolve().parents[1] / "content" / "width-atlas.html", atlas_page)
+        atlas_link = f'<a href="{escape(atlas_route, quote=True)}/">Widths of flat 2-surfaces</a>'
+        write("", f'<h1>{escape(TITLE)}</h1><p>{atlas_link}</p>', TITLE, "")
     else:
         introduction = f'<section class="collection-intro"><div><h1>{TITLE}</h1><p>{DESCRIPTION}</p><p class="collection-count">{len(entries):,} entries · {len(chapters)} chapters · {len(topics)} sections · {len(sources)} manuscript{"s" if len(sources) != 1 else ""} · {len(references)} references</p></div></section>'
         categories = [key for key in ('shrinkers', 'translators', 'expanders', 'other-special-flows') if key in chapters]
