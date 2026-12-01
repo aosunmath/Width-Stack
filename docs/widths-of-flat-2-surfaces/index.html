@@ -21,6 +21,10 @@
 }
 @media(max-width:390px){.section-top{flex-wrap:wrap;gap:10px}.section-label{padding-top:0}.normalization{margin-left:auto}.shape-copy strong{font-size:11px}.shape-copy>span{font-size:10px}.shape-card{gap:8px}.shape-icon{width:32px;min-width:28px}.metric-card{padding:15px 12px}.metric-card strong{font-size:19px}.metric-label{font-size:10px}.view-tabs button{font-size:11px;padding:7px}.checkbox-label{font-size:11px}.segmented button{font-size:11px}}
 
+.width-precision{margin:12px 0 20px;padding:14px clamp(16px,3vw,25px);border:1px solid #dce2d7;border-left:3px solid var(--active);border-radius:6px;background:#fff;overflow-wrap:anywhere}
+.width-precision h2{font:600 11px var(--sans);letter-spacing:.04em;color:var(--ink);margin-bottom:6px}
+.precision-value{font:clamp(17px,2vw,23px)/1.45 var(--serif);color:var(--active)}
+.precision-witness{margin-top:4px;color:#365a50;font-size:13px}
 </style>
 </head>
 <body>
@@ -30,7 +34,7 @@
   </header>
   <main id="top">
     <section class="intro">
-      <div><p class="eyebrow">AN INTERACTIVE STUDY OF THE VOLUME SPECTRUM</p><h1>Four geometries.<br><em>5,000 widths each.</em></h1><p class="intro-copy">Explore the spectrum, compare the Weyl law, and inspect the lattice polygon behind each calculation.</p></div>
+      <div><p class="eyebrow">AN INTERACTIVE STUDY OF THE VOLUME SPECTRUM</p><h1>Four geometries.<br><em>5,000 widths each.</em></h1><p class="intro-copy">Explore the exact widths and certified intervals, compare the Weyl law, and inspect the lattice polygon behind each calculation.</p></div>
       <div class="intro-aside"><span class="index-range">1 <span>—</span> 5,000</span><span class="aside-label">SELECT AN INDEX. SEE THE GEOMETRY.</span><span class="aside-note">All values are computed from the project’s lattice-polygon formulas.</span></div>
     </section>
 
@@ -54,11 +58,17 @@
       </div>
 
       <div class="metric-grid" aria-live="polite">
-        <div class="metric-card primary-metric"><span class="metric-label">WIDTH <span class="math-symbol">ω<sub>p</sub></span></span><strong id="metric-width">—</strong><span id="metric-shape" class="metric-note">Square torus · area 1</span></div>
+        <div class="metric-card primary-metric"><span class="metric-label">DECIMAL WIDTH <span class="math-symbol">ω<sub>p</sub></span></span><strong id="metric-width">—</strong><span id="metric-shape" class="metric-note">Square torus · area 1</span></div>
         <div class="metric-card"><span class="metric-label">WEYL REFERENCE <span class="math-symbol">√(πAp)</span></span><strong id="metric-weyl">—</strong><span class="metric-note">Leading-order comparison</span></div>
         <div class="metric-card"><span class="metric-label">WEYL DEFICIT <span class="math-symbol">√(πAp) − ω<sub>p</sub></span></span><strong id="metric-deficit">—</strong><span id="metric-relative" class="metric-note">—</span></div>
         <div class="metric-card"><span class="metric-label">POLYGON CAPACITY <span class="math-symbol">≥ p</span></span><strong id="metric-capacity">—</strong><span id="metric-count" class="metric-note">Lattice count minus one</span></div>
       </div>
+
+      <section class="width-precision" aria-labelledby="precision-title" aria-live="polite" aria-atomic="true">
+        <h2 id="precision-title">Width precision</h2>
+        <p id="precision-value" class="precision-value"></p>
+        <p id="precision-witness" class="precision-witness" hidden></p>
+      </section>
 
       <div class="visual-grid">
         <section class="panel spectrum-panel" aria-labelledby="spectrum-title">
@@ -66,7 +76,7 @@
           <div class="chart-controls"><div class="view-tabs" role="group" aria-label="Chart quantity"><button data-view="width" class="active" aria-pressed="true">Width</button><button data-view="deficit" aria-pressed="false">Weyl deficit</button><button data-view="scaled" aria-pressed="false">Scaled deficit</button></div><label class="checkbox-label"><input type="checkbox" id="compare-toggle"><span>Compare all four</span></label></div>
           <div class="chart-stage" id="chart-stage"><span class="chart-y-label" id="chart-y-label">Width ωₚ</span><canvas id="spectrum-canvas" role="img" aria-label="Interactive width spectrum. Click a location to select its index."></canvas><div id="chart-tooltip" class="chart-tooltip" hidden></div><div id="chart-empty" class="chart-empty" hidden>Preparing the verified data…</div></div>
           <div class="chart-bottom"><div class="legend" id="chart-legend"></div><span class="chart-hint"><span class="pointer-icon">↗</span> Hover to inspect · click to select</span></div>
-          <div class="view-description" id="view-description">The dashed curve is √(πAp). Each colored point is a computed width.</div>
+          <div class="view-description" id="view-description">The dashed curve is √(πAp). The plot uses decimal approximations.</div>
         </section>
 
         <section class="panel polygon-panel" aria-labelledby="polygon-title">
@@ -74,7 +84,7 @@
           <div class="polygon-stage"><canvas id="polygon-canvas" role="img" aria-label="Lattice polygon witness for the selected width"></canvas><span id="polygon-scale-note" class="polygon-scale-note">Integer lattice coordinates</span></div>
           <div class="polygon-facts"><span><b id="polygon-vertices">—</b> vertices</span><span><b id="polygon-perimeter">—</b> perimeter</span></div>
           <div class="polygon-legend"><span><i class="legend-dot interior"></i>Lattice points</span><span><i class="legend-dot boundary"></i>Vertices</span><span><i class="legend-dot origin"></i>Origin</span></div>
-          <p id="polygon-note" class="polygon-note">The polygon is drawn in the lattice used by the formula. Its perimeter gives the width after the stated scaling.</p>
+          <p id="polygon-note" class="polygon-note">The scaled perimeter of this admissible polygon is an upper bound for the width.</p>
         </section>
       </div>
     </section>
@@ -82,11 +92,19 @@
     <section class="lower-grid">
       <details class="panel method-panel" open>
         <summary><span><span class="step-number">03</span> THE CALCULATION</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
-        <div class="method-content"><p id="method-description">Convex lattice polygons encode the width calculation.</p><div class="formula-box" id="method-formula"></div><div class="calculation-line" id="calculation-line"></div><div class="method-row"><span>Area</span><b id="method-area">1</b></div><div class="method-row"><span>Boundary correction P<sub>∂</sub> / 4</span><b id="method-boundary">0</b></div><p class="precision-note" id="precision-note">Computed from the project’s lattice-polygon formulas; decimal values are rounded. Polygon witnesses are shown.</p><p class="method-small">The triangles use relative widths along their full boundaries. The tori have no boundary. Rescaling lengths by s multiplies each width by s and area by s².</p></div>
+        <div class="method-content">
+          <p id="method-description">Convex lattice polygons encode the width calculation.</p>
+          <div class="formula-box" id="method-formula"></div>
+          <div class="calculation-line" id="calculation-line"></div>
+          <div class="method-row"><span>Area</span><b id="method-area">1</b></div>
+          <div class="method-row"><span>Boundary correction P<sub>∂</sub> / 4</span><b id="method-boundary">0</b></div>
+          <p class="precision-note" id="precision-note"></p>
+          <p class="method-small">The triangles use relative widths along their full boundaries. The tori have no boundary. Rescaling lengths by s multiplies each width by s and area by s². The formulas follow from Theorems 1.1 and 1.3 of <a href="https://arxiv.org/abs/2611.41775">Ao Sun, Widths of two-dimensional tori and their finite quotients</a>.</p>
+        </div>
       </details>
 
       <section class="panel data-panel" aria-labelledby="table-title">
-        <div class="table-header"><div><p class="panel-kicker">THE VALUES</p><h2 id="table-title">One index, four geometries.</h2></div><button id="table-jump" class="text-button">Go to selected <span>↗</span></button></div>
+        <div class="table-header"><div><p class="panel-kicker">THE VALUES</p><h2 id="table-title">Rounded widths</h2></div><button id="table-jump" class="text-button">Go to selected <span>↗</span></button></div>
         <div class="table-scroll"><table><thead><tr><th scope="col">p</th><th scope="col"><span class="table-color" data-color="square"></span>Square</th><th scope="col"><span class="table-color" data-color="rhombic"></span>Rhombic</th><th scope="col"><span class="table-color" data-color="equilateral"></span>Equilateral</th><th scope="col"><span class="table-color" data-color="isosceles"></span>Right isosceles</th></tr></thead><tbody id="data-table"></tbody></table></div>
         <div class="table-footer"><span id="table-position">—</span><div class="table-navigation"><button class="icon-button" id="table-prev" aria-label="Previous page of data">←</button><button class="icon-button" id="table-next" aria-label="Next page of data">→</button></div><button id="export-table" class="text-button">Download CSV <span>↓</span></button></div>
       </section>
@@ -112,6 +130,16 @@ window.WIDTH_DATA={"maxP":5000,"generatedDate":"2026-11-18","shapes":[{"id":"squ
   }
   const shapes = data.shapes;
   const maxP = data.maxP || 5000;
+  const exactThrough = {"square": 5000, "rhombic": 24, "equilateral": 251, "isosceles": 100};
+  const triangularLattices = new Set(['rhombic', 'equilateral']);
+  // Each scale multiplies the perimeter by √radicand × factor / denominator.
+  const perimeterScales = {
+    square: {natural:[1,1,2], area:[1,1,2]},
+    rhombic: {natural:[1,1,2], area:[1,'⁴√(4/3)',2]},
+    equilateral: {natural:[3,1,12], area:[1,'⁴√3',6]},
+    isosceles: {natural:[1,1,8], area:[2,1,8]}
+  };
+  const radicalParts = new Map();
   const state = {shape:'square',p:100,normalization:'area',view:'width',range:maxP,compare:false,hover:null,page:12,playing:false};
   const pageSize = 8;
   const shortNames = {square:'Square torus',rhombic:'Rhombic torus',equilateral:'Equilateral',isosceles:'Right isosceles'};
@@ -134,19 +162,92 @@ window.WIDTH_DATA={"maxP":5000,"generatedDate":"2026-11-18","shapes":[{"id":"squ
     return state.view==='deficit' ? d : Math.pow(p,1/6)*(d-correction(s));
   };
   const selectedShapes = () => state.compare ? shapes : [shape()];
+
+  function gcd(a,b){
+    while(b) [a,b] = [b,a % b];
+    return a;
+  }
+
+  function squareFreeParts(n){
+    if(!radicalParts.has(n)){
+      let factor = Math.floor(Math.sqrt(n));
+      while(n % (factor*factor) !== 0) factor--;
+      radicalParts.set(n, [n/(factor*factor), factor]);
+    }
+    return radicalParts.get(n);
+  }
+
+  function polygonCostExpression(s,r,normalization){
+    const [scaleRadicand, factor, denominator] = perimeterScales[s.id][normalization];
+    const terms = new Map();
+    const vertices = r.vertices;
+    // Closing the cyclic list counts both traversals when the polygon is a segment.
+    for(let i=0;i<vertices.length;i++){
+      const [x,y] = vertices[i], [nextX,nextY] = vertices[(i+1)%vertices.length];
+      const dx = nextX-x, dy = nextY-y;
+      const normSquared = dx*dx + dy*dy + (triangularLattices.has(s.id) ? dx*dy : 0);
+      if(!normSquared) continue;
+      const [radicand, coefficient] = squareFreeParts(normSquared*scaleRadicand);
+      terms.set(radicand, (terms.get(radicand) || 0) + coefficient);
+    }
+    const divisor = [...terms.values()].reduce(gcd, denominator);
+    const reducedDenominator = denominator/divisor;
+    const sum = [...terms].sort(([a],[b])=>a-b).map(([radicand, coefficient])=>{
+      const value = coefficient/divisor;
+      return radicand === 1 ? String(value) : (value === 1 ? '' : value) + '√' + radicand;
+    }).join(' + ');
+    const part = terms.size > 1 && (factor !== 1 || reducedDenominator !== 1) ? '(' + sum + ')' : sum;
+    const numerator = factor === 1 ? part : (part === '1' ? String(factor) : factor + ' · ' + part);
+    return reducedDenominator === 1 ? numerator : numerator + ' / ' + reducedDenominator;
+  }
+
+  function decimalEndpoint(value,direction){
+    const places = 15;
+    // Allow one final decimal place for toFixed's rounding of the binary endpoint.
+    const digits = (BigInt(value.toFixed(places).replace('.','')) + BigInt(direction)).toString().padStart(places+1,'0');
+    return digits.slice(0,-places) + '.' + digits.slice(-places);
+  }
+
+  function renderPrecision(s,r){
+    const exact = r.p <= exactThrough[s.id];
+    const expression = polygonCostExpression(s,r,state.normalization);
+    const widthLabel = 'ω' + String(r.p).replace(/\d/g, digit=>'₀₁₂₃₄₅₆₇₈₉'[digit]);
+    $('precision-title').textContent = exact ? 'Exact width' : 'Certified width interval';
+    const witness = $('precision-witness');
+    witness.hidden = exact;
+    if(exact){
+      $('precision-value').textContent = widthLabel + ' = ' + expression;
+      witness.textContent = '';
+    }else{
+      const areaOne = state.normalization === 'area';
+      const lower = decimalEndpoint(areaOne ? r.lowerAreaOne : r.lowerNatural, -1);
+      const upper = decimalEndpoint(areaOne ? r.upperAreaOne : r.upperNatural, 1);
+      $('precision-value').textContent = widthLabel + ' ∈ [' + lower + ', ' + upper + ']';
+      witness.textContent = 'Exact polygon upper bound · ' + widthLabel + ' ≤ ' + expression;
+    }
+  }
+
   function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200);}
   function download(content,name,type){
     const url=URL.createObjectURL(new Blob([content],{type}));
     const link=document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function exportData(){
-    const out=['p,geometry,width_area_one,width_natural,lower_area_one,upper_area_one,capacity,full_lattice_count,sector_lattice_count'];
-    for(let p=1;p<=maxP;p++) for(const s of shapes){const r=row(s,p);out.push([p,s.id,r.widthNatural*s.areaOneScale,r.widthNatural,r.lowerAreaOne,r.upperAreaOne,r.capacity,r.pointCount,r.sectorCount??r.capacity+1].join(','));}
+    const out=['p,geometry,width_area_one,width_natural,lower_area_one,upper_area_one,capacity,full_lattice_count,sector_lattice_count,lower_natural,upper_natural,symbolic_status,symbolic_area_one,symbolic_natural'];
+    for(let p=1;p<=maxP;p++) for(const s of shapes){
+      const r = row(s,p);
+      out.push([p,s.id,r.widthNatural*s.areaOneScale,r.widthNatural,r.lowerAreaOne,r.upperAreaOne,
+        r.capacity,r.pointCount,r.sectorCount??r.capacity+1,r.lowerNatural,r.upperNatural,
+        p <= exactThrough[s.id] ? 'exact_width' : 'witness_upper_bound',
+        polygonCostExpression(s,r,'area'),polygonCostExpression(s,r,'natural')].join(','));
+    }
     download(out.join('\n')+'\n','width_atlas_first_5000.csv','text/csv;charset=utf-8');notify('Exported all 20,000 values in both normalizations.');
   }
   function exportPolygon(){
     const s=shape(),r=row(s);
     const result={geometry:s.name,p:state.p,normalization:state.normalization==='area'?'area one':s.naturalUnit,width:r.widthNatural*scale(s),lower:state.normalization==='area'?r.lowerAreaOne:r.lowerNatural,upper:state.normalization==='area'?r.upperAreaOne:r.upperNatural,area:area(s),capacity:r.capacity,fullLatticeCount:r.pointCount,sectorLatticeCount:r.sectorCount,latticeBasis:s.basis,vertices:r.vertices,perimeterToWidthFactor:s.widthFactorNatural*scale(s),formula:s.formulaHtml.replace(/<[^>]+>/g,''),precision:s.precisionNote};
+    result.exactWitnessCost = polygonCostExpression(s,r,state.normalization);
+    result.exactWidth = r.p <= exactThrough[s.id] ? result.exactWitnessCost : null;
     download(JSON.stringify(result,null,2)+'\n',s.id+'_polygon_p'+state.p+'.json','application/json');notify('Downloaded the selected lattice polygon and calculation.');
   }
   function setIndex(value,scrollTable=true){
@@ -175,6 +276,7 @@ window.WIDTH_DATA={"maxP":5000,"generatedDate":"2026-11-18","shapes":[{"id":"squ
   }
   function render(){
     const s=shape(),r=row(s),factor=scale(s),w=r.widthNatural*factor,ref=weyl(s,state.p),def=ref-w;
+    renderPrecision(s,r);
     css.setProperty('--active',s.color);
     const rgb=s.color.replace('#','').match(/.{2}/g)?.map(x=>parseInt(x,16));if(rgb)css.setProperty('--active-rgb',rgb.join(','));
     for(const sh of shapes){css.setProperty('--'+sh.id,sh.color);document.querySelector('[data-color="'+sh.id+'"]').style.background=sh.color;}
@@ -196,8 +298,11 @@ window.WIDTH_DATA={"maxP":5000,"generatedDate":"2026-11-18","shapes":[{"id":"squ
     const per=perimeter(r.vertices,s.basis),conversion=s.widthFactorNatural*factor;
     $('calculation-line').textContent=Number.isFinite(per)?'Perimeter '+number(per,6)+' × '+number(conversion,8)+' = '+number(per*conversion,8):'Polygon witness not available for this index.';
     $('method-area').textContent=number(area(s),8);$('method-boundary').textContent=number(correction(s),8);
-    $('precision-note').textContent='Computed from the project’s lattice-polygon formulas; decimals are rounded. '+(s.precisionNote||'Polygon witnesses are shown.');
-    const descriptions={width:'The dashed curve is √(πAp). Each colored point is a computed width.',deficit:'Weyl deficit = √(πAp) − ωₚ. Positive values lie below the leading Weyl term.',scaled:'Scaled deficit = p¹⁄⁶ [√(πAp) − P∂/4 − ωₚ]. This is an asymptotic diagnostic; no limiting constant is assumed.'};
+    $('precision-note').textContent = s.id === 'square'
+      ? 'Exact radical comparisons give all 5,000 square-torus widths.'
+      : 'Enumerating lattice polygons and comparing their perimeters exactly verifies the first ' + integer(exactThrough[s.id])
+        + ' widths for this geometry. For later indices, the interval bounds the minimum and the radical expression gives the cost of the displayed polygon.';
+    const descriptions={width:'The dashed curve is √(πAp). The plot uses decimal approximations.',deficit:'Weyl deficit = √(πAp) − ωₚ. Positive values lie below the leading Weyl term.',scaled:'Scaled deficit = p¹⁄⁶ [√(πAp) − P∂/4 − ωₚ]. This is an asymptotic diagnostic; no limiting constant is assumed.'};
     $('view-description').textContent=descriptions[state.view]+(state.compare&&state.normalization==='natural'&&state.view==='width'?' The dashed reference uses the selected geometry’s area.':'');
     $('chart-y-label').textContent=state.view==='width'?'Width ωₚ':state.view==='deficit'?'Weyl deficit':'Boundary-corrected scaled deficit';
     document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.setAttribute('aria-pressed',String(b.dataset.view===state.view));});
